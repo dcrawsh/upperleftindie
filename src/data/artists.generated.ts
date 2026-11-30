@@ -4213,7 +4213,7 @@ export const artists: Artist[] = [
     "name": "Charles & Ritchie",
     "location": "Portland, Oregon",
     "bandcampUrl": "https://charlesandritchie.bandcamp.com/",
-    "image": "https://f4.bcbits.com/img/0040633072_10.jpg",
+    "image": "https://f4.bcbits.com/img/0048899426_10.jpg",
     "bio": "",
     "submittedGenre": "Americana",
     "tags": [
