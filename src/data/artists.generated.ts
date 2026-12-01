@@ -2296,7 +2296,7 @@ export const artists: Artist[] = [
     "location": "Portland, Oregon",
     "bandcampUrl": "https://bonusroomband.bandcamp.com/",
     "image": "https://f4.bcbits.com/img/0035689173_10.jpg",
-    "bio": "Upcoming Shows - 11/28/26 @ Swan Dive 12/3/26 @ The Showdown BEN-CHRIS-DERRIN-ERIK-WES Feel good band of the summer. Portland, Oregon",
+    "bio": "Upcoming Shows - 12/3/26 @ The Showdown GET TIX HERE! www.showdownpdx.com/tm-event/nug-how-strange-it-is-and-bonus-room/ BEN-CHRIS-DERRIN-ERIK-WES Feel good band of the summer. Portland, Oregon ... more",
     "submittedGenre": "Indie Rock",
     "tags": [
       "Indie Rock"
@@ -2642,7 +2642,7 @@ export const artists: Artist[] = [
     "name": "meredith smith",
     "location": "Seattle, Washington",
     "bandcampUrl": "https://meredithsmith.bandcamp.com/",
-    "image": "https://f4.bcbits.com/img/0048360792_10.jpg",
+    "image": "https://f4.bcbits.com/img/0048403154_100.png\",\"https_url\":\"https://f4.bcbits.com/img/0048403154_100.png\",\"format\":100,\"width\":975,\"height\":180},\"paypal_image\":{\"image_id\":48403154,\"url\":\"https://f4.bcbits.com/img/0048403154_101.jpg\",\"https_url\":\"https://f4.bcbits.com/img/0048403154_101.jpg\",\"format\":101,\"width\":488,\"height\":90},\"using_map\":null,\"area_tags\":null},\"header_phone\":null,\"design\":{\"bg_color\":\"F5F6F2\",\"text_color\":\"44371B\",\"secondary_text_color\":\"888888\",\"link_color\":\"44371B\",\"body_color\":\"F5F6F2\",\"hd_ft_color\":\"B8BBAD\",\"navbar_bg_color\":\"F2F2F2\",\"invert_iconography\":null,\"tile_bg\":null,\"bg_halign\":\"l\",\"bg_image_id\":null,\"bg_file_name\":null,\"defaultbg\":false,\"bg_fixed\":null,\"bg_behavior\":\"r\"},\"currency\":\"USD\",\"fan_email\":null,\"thanks_enabled\":1,\"reviews_enabled\":1,\"is_label\":false,\"has_label\":true,\"paypal_matching_label_id\":null,\"merch_enabled\":true,\"google_analytics_id\":null,\"has_recommendations\":false,\"has_tralbums\":true,\"has_public_tralbums\":true,\"has_public_merch\":true,\"has_any_downloads\":true,\"has_discounts\":false,\"has_download_codes\":true,\"has_policies\":false,\"sites\":[],\"navbar_items\":[{\"url\":\"/music\",\"title\":\"music\",\"nav_type\":\"m\"},{\"url\":\"/merch\",\"title\":\"merch\",\"nav_type\":\"p\"},{\"url\":\"/live\",\"title\":\"live",
     "bio": "Seattle-based twee helmed by Meredith Smith. Full band shows in PNW. See also Twilight Diners.",
     "submittedGenre": "Indie Rock",
     "tags": [
