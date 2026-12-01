@@ -2,7 +2,13 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { FiExternalLink, FiPause, FiPlay, FiRadio } from "react-icons/fi";
+import {
+  FiExternalLink,
+  FiPause,
+  FiPlay,
+  FiRadio,
+  FiSkipForward,
+} from "react-icons/fi";
 import SiteContainer from "./SiteContainer";
 import ArtistImage from "./ui/ArtistImage";
 
@@ -117,6 +123,17 @@ export default function RadioPlayer() {
           )}
         </button>
 
+        <button
+          type="button"
+          onClick={loadNext}
+          disabled={isLoading}
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-on-inverse/30 text-on-inverse transition hover:bg-page hover:text-primary disabled:opacity-50"
+          aria-label="Skip to the next Upper Left Radio track"
+          title="Next track"
+        >
+          <FiSkipForward size={19} aria-hidden="true" />
+        </button>
+
         {track ? (
           <ArtistImage
             name={track.artistName}
@@ -139,6 +156,12 @@ export default function RadioPlayer() {
                 ? "Tuning in…"
                 : "Press play to tune in"}
           </p>
+          <Link
+            href="/submit"
+            className="inline-block type-body-s text-on-inverse/70 underline decoration-transparent underline-offset-4 transition hover:text-on-inverse hover:decoration-on-inverse"
+          >
+            Submit an MP3 to be added to our radio webplayer
+          </Link>
           {message ? (
             <p className="type-body-s text-on-inverse/80" role="status">
               {message}
