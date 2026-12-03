@@ -2107,7 +2107,7 @@ export const artists: Artist[] = [
     "location": "Portland, Oregon",
     "bandcampUrl": "https://shayleeband.bandcamp.com/",
     "image": "https://f4.bcbits.com/img/a2326805500_10.jpg",
-    "bio": "elle archer's music is like if elliott smith and pink floyd fucked and had a gay baby booking: shayleeband@gmail.com",
+    "bio": "continued at ellemadisonarcher.bandcamp.com",
     "submittedGenre": "Post-Rock",
     "tags": [
       "Post-Rock"
