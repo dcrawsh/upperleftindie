@@ -14,5 +14,6 @@ Additional file-scoped rules live in [.github/instructions/](./.github/instructi
 - [ui-components.instructions.md](./.github/instructions/ui-components.instructions.md) — React components and Tailwind styling
 
 Quick reminders: Yarn Classic (not npm), `@/` path alias for cross-directory imports,
-`export const runtime = "nodejs"` in every route, Supabase through `@/lib/supabase`, LLM
-calls through `@/lib/ai`. Verify with `yarn lint`, `yarn test`, and `yarn build`.
+`export const runtime = "nodejs"` in every route, Supabase through `@/lib/supabase`, OpenAI
+reply enhancement through `@/lib/reply-enhancer`, and every new feature on its own branch
+(never `main`). Verify with `yarn lint`, `yarn test`, and `yarn build`.

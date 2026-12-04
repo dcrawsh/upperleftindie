@@ -145,44 +145,19 @@ export SUPABASE_ACCESS_TOKEN=...   # https://supabase.com/dashboard/account/toke
 export SUPABASE_PROJECT_REF=...    # the subdomain of SUPABASE_URL
 ```
 
-## AI acceptance drafts
+## OpenAI reply enhancement
 
-The admin reply editor can draft acceptance emails with an LLM. Drafts are always shown in
-the existing subject and message fields; only the separate Send button delivers an email.
+The admin reply editor lets the curator write an acceptance response and click _Enhance_
+to polish the existing subject and message. Enhancement never sends email; only the
+separate Send button delivers it. The feature does not generate a response from the
+submission, store training examples, or rate drafts.
 
-Setup:
-
-1. Apply the database migrations with `yarn db:push`.
-2. Choose a provider with `AI_PROVIDER` — `ollama` (default), `openai`, or `anthropic`.
-3. For the default local setup: install and start Ollama, then
-   `ollama pull qwen3.5:4b-q4_K_M`, and keep both Ollama and the dev server running.
-
-Optional environment overrides:
+Set `OPENAI_API_KEY` to enable enhancement. The default model is `gpt-6-luna`, selected
+for low cost on short copy-editing tasks. Optional overrides:
 
 ```bash
-AI_PROVIDER=ollama
-
-# ollama
-OLLAMA_BASE_URL=http://127.0.0.1:11434
-OLLAMA_MODEL=qwen3.5:4b-q4_K_M
-OLLAMA_TIMEOUT_MS=90000
-
-# openai
 OPENAI_API_KEY=
-OPENAI_MODEL=gpt-4o-mini
-
-# anthropic
-ANTHROPIC_API_KEY=
-ANTHROPIC_MODEL=claude-3-5-haiku-latest
+OPENAI_MODEL=gpt-6-luna
+OPENAI_BASE_URL=https://api.openai.com/v1
+AI_TIMEOUT_MS=30000
 ```
-
-Provider adapters live in `src/lib/ai/providers/`. Adding one means writing a single
-adapter and registering it in `src/lib/ai/index.ts` — the prompt and validation logic are
-provider-agnostic.
-
-Each generation stores the provider, model, prompt version, input snapshot, generated
-copy, curator rating, and the final edited copy that was sent. Drafts rated
-Good and then sent become the three positive examples for later generations.
-The most recent Needs Work draft is included separately as a labeled negative
-counterexample, giving each generation a four-shot prompt.
-All sent examples remain available for a future fine-tuning export.

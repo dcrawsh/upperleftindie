@@ -16,5 +16,6 @@ Highest-frequency mistakes to avoid:
   `context: { params: Promise<{ id: string }> }` signature.
 - Supabase access goes through `@/lib/supabase`. Do not hand-roll `fetch` to `/rest/v1/`
   and do not add `supabase-js`.
-- LLM calls go through `@/lib/ai` (`getAiProvider()`), never a provider's HTTP API directly.
+- OpenAI calls go through `@/lib/reply-enhancer`, never the provider's HTTP API directly from a route.
+- Start each new feature on its own branch (`git switch -c <name>`); never commit to `main`.
 - Verify changes with `yarn lint`, `yarn test`, and `yarn build`.

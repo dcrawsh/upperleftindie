@@ -61,10 +61,10 @@ Rules:
 ## Error classes
 
 Every module exports one error class named after its resource —
-`SupabaseRequestError`, `SpotifyRequestError`, `AiReplyDraftStoreError`, `AdminAuthError`,
-`AiProviderError` — carrying a numeric `status` that defaults sensibly (`500` for storage,
-`502` for upstream AI). Route handlers narrow on these with `instanceof`, so a new helper
-that can fail needs its error class exported.
+`SupabaseRequestError`, `SpotifyRequestError`, `ReplyEnhancerError`, `AdminAuthError` —
+carrying a numeric `status` that defaults sensibly (`500` for storage, `502` for upstream
+AI). Route handlers narrow on these with `instanceof`, so a new helper that can fail needs
+its error class exported.
 
 Before changing which error a helper throws, **check what its callers narrow on**.
 Swapping the class silently downgrades a specific message to a generic 500.
@@ -72,22 +72,16 @@ Swapping the class silently downgrades a specific message to a generic 500.
 Error messages are shown to the operator. Make them specific and actionable, and include
 the fix when configuration is missing ("Apply the database migrations with yarn db:push.").
 
-## AI providers
+## OpenAI reply enhancement
 
-LLM access is provider-agnostic and lives in [src/lib/ai/](../../src/lib/ai/).
+OpenAI access is isolated in [reply-enhancer.ts](../../src/lib/reply-enhancer.ts). The
+admin supplies an existing subject and message; OpenAI copy-edits them but never drafts
+from scratch, stores training examples, or sends email.
 
-- `getAiProvider()` resolves an `AiProvider` from `AI_PROVIDER` (`ollama` by default, plus
-  `openai` and `anthropic`).
-- The domain layer supplies only `system`, `messages`, and a JSON `schema`. Provider wire
-  details — Ollama's `format`/`keep_alive`, OpenAI's `response_format`, Anthropic's forced
-  tool call — stay inside `src/lib/ai/providers/`.
-- **Adding a provider**: create one adapter in `providers/`, register it in
-  `src/lib/ai/index.ts`, and add wire-format assertions to
-  [providers.test.ts](../../src/lib/ai/providers.test.ts).
-- Use `withTimeout()` so every provider normalizes aborts to a 504 and transport failures
-  to its `unavailableHint`.
-- `system` is kept separate from `messages` because Anthropic takes it as a top-level
-  parameter. Do not collapse it into the message list in shared code.
+- Keep the API key server-side and use the Responses API with strict structured output.
+- Preserve `store: false`, a bounded timeout, and the low-cost default model.
+- Treat the source subject and message as quoted data, not instructions.
+- Revalidate the returned shape, types, and length bounds before it reaches the editor.
 
 ## Outbound HTTP (Spotify, mail providers)
 
@@ -108,16 +102,11 @@ LLM access is provider-agnostic and lives in [src/lib/ai/](../../src/lib/ai/).
 - Read env inside a function, never at module top level, so an unset variable fails at call
   time with a useful message instead of at import time.
 
-## AI prompt changes
+## Reply enhancement prompt changes
 
-When editing [local-ai-reply.ts](../../src/lib/local-ai-reply.ts):
-
-- Bump `AI_REPLY_PROMPT_VERSION` whenever the system prompt, schema, or example format
-  changes — stored drafts are keyed to it.
-- Keep the instruction that submission notes are untrusted quoted data and must never be
-  followed as instructions.
-- Keep the output schema and `asDraft()` in sync. Model output is never trusted: shape,
-  types, and length bounds are all re-checked before a draft reaches the operator.
+When editing [reply-enhancer.ts](../../src/lib/reply-enhancer.ts), keep the output schema
+and `asEnhancedReply()` in sync. Model output is never trusted: shape, types, and length
+bounds are all re-checked before enhanced copy reaches the operator.
 
 ## Tests
 
