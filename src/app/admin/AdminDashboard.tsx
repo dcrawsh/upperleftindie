@@ -14,7 +14,6 @@ import {
 } from "./helpers";
 import { sortRadioTracksByRemovalPriority } from "@/lib/radio-order";
 import type {
-  AiReplyFeedbackTag,
   PlaylistTrack,
   ReplyDraft,
   Submission,
@@ -197,39 +196,40 @@ export default function AdminDashboard() {
     updateReplyDraft(submission, { isOpen: !getReplyDraft(submission).isOpen });
   }
 
-  async function generateSubmissionReply(submission: Submission) {
+  async function enhanceSubmissionReply(submission: Submission) {
     const draft = getReplyDraft(submission);
-    const draftWorkingId = `draft-${submission.id}`;
+
+    if (!draft.subject.trim() || !draft.message.trim()) {
+      setMessage("Write a subject and response before enhancing it.");
+      return;
+    }
+
+    const enhanceWorkingId = `enhance-${submission.id}`;
 
     updateReplyDraft(submission, { isOpen: true });
-    setWorkingId(draftWorkingId);
+    setWorkingId(enhanceWorkingId);
     setMessage("");
 
     try {
       const data = await adminFetch<{
-        draftId: string;
         subject: string;
         message: string;
-      }>(`/api/admin/submissions/${submission.id}/draft-reply`, {
+      }>(`/api/admin/submissions/${submission.id}/enhance-reply`, {
         method: "POST",
-        body: JSON.stringify({ previousDraftId: draft.aiDraftId }),
+        body: JSON.stringify({
+          subject: draft.subject,
+          message: draft.message,
+        }),
       });
 
       updateReplyDraft(submission, {
         isOpen: true,
         subject: data.subject,
         message: data.message,
-        aiDraftId: data.draftId,
-        aiRating: 0,
-        aiFeedbackTags: [],
       });
-      setMessage(
-        "AI reply drafted. The track joins the playlist when you send it."
-      );
-      return true;
+      setMessage("Reply enhanced. Review it before sending.");
     } catch (error) {
       setMessage(getErrorMessage(error));
-      return false;
     } finally {
       setWorkingId("");
     }
@@ -373,37 +373,6 @@ export default function AdminDashboard() {
     }
   }
 
-  async function rateReplyDraft(
-    submission: Submission,
-    rating: -1 | 1,
-    feedbackTags: AiReplyFeedbackTag[] = []
-  ) {
-    const draft = getReplyDraft(submission);
-    if (!draft.aiDraftId) return;
-
-    setWorkingId(`rating-${submission.id}`);
-
-    try {
-      await adminFetch(`/api/admin/reply-drafts/${draft.aiDraftId}`, {
-        method: "PATCH",
-        body: JSON.stringify({ rating, feedbackTags }),
-      });
-      updateReplyDraft(submission, {
-        aiRating: rating,
-        aiFeedbackTags: feedbackTags,
-      });
-      setMessage(
-        rating === 1
-          ? "Draft marked as a good example."
-          : "Draft marked as needing work. Your final edit will be saved if you send it."
-      );
-    } catch (error) {
-      setMessage(getErrorMessage(error));
-    } finally {
-      setWorkingId("");
-    }
-  }
-
   async function sendSubmissionReply(submission: Submission) {
     const draft = getReplyDraft(submission);
 
@@ -418,7 +387,6 @@ export default function AdminDashboard() {
     try {
       const data = await adminFetch<{
         submission?: Submission;
-        trainingSaved?: boolean | null;
         playlistAdded?: boolean | null;
         radioPublished?: boolean | null;
         ratingSaved?: boolean | null;
@@ -428,7 +396,6 @@ export default function AdminDashboard() {
         body: JSON.stringify({
           subject: draft.subject,
           message: draft.message,
-          draftId: draft.aiDraftId,
           trackRating: draft.trackRating ?? 3,
         }),
       });
@@ -447,9 +414,6 @@ export default function AdminDashboard() {
       updateReplyDraft(submission, {
         isOpen: false,
         message: "",
-        aiDraftId: undefined,
-        aiRating: undefined,
-        aiFeedbackTags: undefined,
         trackRating: undefined,
       });
       setMessage(
@@ -461,15 +425,13 @@ export default function AdminDashboard() {
               ? `Reply sent to ${submission.email}, but the MP3 could not be published. Use Publish to Radio to finish.`
               : data.ratingSaved === false
                 ? `Reply sent to ${submission.email} and the track is on the playlist, but its rating could not be saved. Set it on the Active Playlist tab.`
-                : data.trainingSaved === false
-                  ? `Reply sent to ${submission.email}, but the training example could not be saved.`
-                  : data.playlistAdded && data.radioPublished
-                    ? `Reply sent to ${submission.email}; the track is on Spotify and Upper Left Radio.`
-                    : data.playlistAdded
-                      ? `Reply sent to ${submission.email} and the track is on the playlist.`
-                      : data.radioPublished
-                        ? `Reply sent to ${submission.email} and the track is on Upper Left Radio.`
-                        : `Reply sent to ${submission.email}.`
+                : data.playlistAdded && data.radioPublished
+                  ? `Reply sent to ${submission.email}; the track is on Spotify and Upper Left Radio.`
+                  : data.playlistAdded
+                    ? `Reply sent to ${submission.email} and the track is on the playlist.`
+                    : data.radioPublished
+                      ? `Reply sent to ${submission.email} and the track is on Upper Left Radio.`
+                      : `Reply sent to ${submission.email}.`
       );
     } catch (error) {
       setMessage(getErrorMessage(error));
@@ -647,8 +609,7 @@ export default function AdminDashboard() {
           onAddToPlaylist={addSubmissionToPlaylist}
           onPublishToRadio={publishSubmissionToRadio}
           onReject={rejectSubmission}
-          onGenerateReply={generateSubmissionReply}
-          onRateDraft={rateReplyDraft}
+          onEnhanceReply={enhanceSubmissionReply}
           onSendReply={sendSubmissionReply}
           onTogglePreview={toggleSubmissionPreview}
           onToggleStreamingPreview={toggleSubmissionStreamingPreview}

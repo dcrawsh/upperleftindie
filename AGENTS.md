@@ -9,24 +9,23 @@ automatically when you touch matching files.
 Upper Left Indie is the website for a one-person Pacific Northwest independent music
 curation project. Independent artists submit Spotify tracks and/or MP3s through a public
 form; the operator reviews them in a private `/admin` console, publishes accepted tracks to
-Spotify and/or Upper Left Radio, and sends a personal acceptance email — optionally drafted
-by a local LLM.
+Spotify and/or Upper Left Radio, and sends a personal acceptance email. The operator can
+optionally use OpenAI to polish a response they have already written.
 
 The site also publishes a Bandcamp artist directory and a scraped Portland show calendar.
 
 ### Domain glossary
 
-| Term                 | Meaning                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Submission**       | An artist-submitted track row in Supabase. Status flows `pending` → `added` \| `rejected` → `archived`. Sending the acceptance email publishes every supplied destination and promotes it to `added` when they all succeed.                                                                                                                                                                                                      |
-| **Active playlist**  | The public, curated Spotify playlist. Accepted tracks are inserted here.                                                                                                                                                                                                                                                                                                                                                         |
-| **Track rating**     | A private 1-5 star curator rating in `track_ratings`; Spotify-backed radio tracks share their Spotify URI rating and MP3-only tracks use an internal submission key. Unrated tracks count as 3. The active playlist is ordered by rating, then newest added first. New tracks are inserted at their rated position, a rating change moves only that track, manual drags persist, and _Sort by Rating_ re-applies the full order. |
-| **Archive playlist** | A second Spotify playlist holding tracks rotated out of the active one.                                                                                                                                                                                                                                                                                                                                                          |
-| **Upper Left Radio** | The site's continuous player for curator-approved MP3 submissions. Files stay private in Supabase Storage and public playback uses short-lived signed URLs. An optional artist-supplied bio is public only after explicit approval; artwork reuses the consented generated Bandcamp directory match used by Recently Added.                                                                                                      |
-| **Reply draft**      | An AI-generated acceptance email stored in `ai_reply_drafts`, edited by the curator before sending.                                                                                                                                                                                                                                                                                                                              |
-| **Training example** | A draft that was rated Good (`rating=1`) and actually sent. The three most recent become positive few-shot examples; the most recent Needs Work draft is included as a negative counterexample.                                                                                                                                                                                                                                  |
-| **Shows**            | Portland-area concert listings populated by `yarn scrape:shows`, rendered at `/shows`.                                                                                                                                                                                                                                                                                                                                           |
-| **Artists**          | A generated Bandcamp artist directory in `src/data/artists.generated.ts`, rendered at `/artists`.                                                                                                                                                                                                                                                                                                                                |
+| Term                  | Meaning                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Submission**        | An artist-submitted track row in Supabase. Status flows `pending` → `added` \| `rejected` → `archived`. Sending the acceptance email publishes every supplied destination and promotes it to `added` when they all succeed.                                                                                                                                                                                                      |
+| **Active playlist**   | The public, curated Spotify playlist. Accepted tracks are inserted here.                                                                                                                                                                                                                                                                                                                                                         |
+| **Track rating**      | A private 1-5 star curator rating in `track_ratings`; Spotify-backed radio tracks share their Spotify URI rating and MP3-only tracks use an internal submission key. Unrated tracks count as 3. The active playlist is ordered by rating, then newest added first. New tracks are inserted at their rated position, a rating change moves only that track, manual drags persist, and _Sort by Rating_ re-applies the full order. |
+| **Archive playlist**  | A second Spotify playlist holding tracks rotated out of the active one.                                                                                                                                                                                                                                                                                                                                                          |
+| **Upper Left Radio**  | The site's continuous player for curator-approved MP3 submissions. Files stay private in Supabase Storage and public playback uses short-lived signed URLs. An optional artist-supplied bio is public only after explicit approval; artwork reuses the consented generated Bandcamp directory match used by Recently Added.                                                                                                      |
+| **Reply enhancement** | An on-demand OpenAI copy edit of the curator's existing subject and message. It is never sent automatically or stored as training data.                                                                                                                                                                                                                                                                                          |
+| **Shows**             | Portland-area concert listings populated by `yarn scrape:shows`, rendered at `/shows`.                                                                                                                                                                                                                                                                                                                                           |
+| **Artists**           | A generated Bandcamp artist directory in `src/data/artists.generated.ts`, rendered at `/artists`.                                                                                                                                                                                                                                                                                                                                |
 
 ## Stack
 
@@ -35,7 +34,7 @@ The site also publishes a Bandcamp artist directory and a scraped Portland show 
 - **Supabase** (Postgres) accessed over the **PostgREST HTTP API with plain `fetch`** — there is no `supabase-js` dependency
 - **Spotify Web API** for playlist management
 - **Nodemailer** for transactional email
-- **Pluggable LLM providers** (Ollama, OpenAI, Anthropic) for AI reply drafts
+- **OpenAI Responses API** for optional reply enhancement
 - **Vitest** for unit tests, **Prettier** for formatting, **ESLint** via `next lint`
 - **Yarn Classic 1.22** — use `yarn`, never `npm` or `pnpm`
 
@@ -49,7 +48,7 @@ src/app/components/   Shared site components (Nav, forms, cards, containers)
 src/app/components/ui Reusable primitives: Button, Field, Tag, SectionHeading, EmptyState, ...
 src/lib/              Server/domain helpers: Supabase accessors, Spotify, email, auth
 src/lib/supabase.ts   The one Supabase/PostgREST fetch helper
-src/lib/ai/           Provider-agnostic LLM layer; adapters in src/lib/ai/providers/
+src/lib/reply-enhancer.ts OpenAI copy editing for curator-written replies
 src/lib/**/*.test.ts  Vitest unit tests, next to the code they cover
 src/data/             Generated data. Do not hand-edit artists.generated.ts.
 scripts/              Standalone Node ESM scripts run by yarn and GitHub Actions
@@ -86,6 +85,23 @@ asked.
 
 To verify a change: `yarn lint && yarn test && yarn build`.
 
+## Branching
+
+**Start every new feature or fix on its own branch, never on `main`.** Before editing, run
+`git branch --show-current`. If it prints `main`, create a branch first:
+
+```bash
+git switch main && git pull --ff-only
+git switch -c <short-kebab-case-name>   # e.g. add-radio-skip-button, fix-shows-timezone
+```
+
+If you find uncommitted work already sitting on `main`, move it rather than committing it
+there: `git switch -c <name>` carries the working tree to the new branch. One feature per
+branch; open a pull request into `main` and let CI (`.github/workflows/ci.yml`) pass before
+merging. Never push directly to `main`, force-push a shared branch, or merge your own PR
+unless the curator asks. The only commits that land on `main` without a PR come from the
+scheduled `update-bandcamp-artists` workflow.
+
 ## Conventions that matter
 
 These are the patterns agents most often get wrong here.
@@ -109,8 +125,8 @@ These are the patterns agents most often get wrong here.
    server secrets and use Node APIs; the Edge runtime is not supported.
 
 4. **Errors are classes carrying an HTTP status.** Each `src/lib` module exports its own
-   error class (`SupabaseRequestError`, `SpotifyRequestError`, `AiReplyDraftStoreError`,
-   `AdminAuthError`, `LocalAiReplyError`) with a `status` field. Routes `catch`, then
+   error class (`SupabaseRequestError`, `SpotifyRequestError`, `ReplyEnhancerError`,
+   `AdminAuthError`) with a `status` field. Routes `catch`, then
    narrow with `instanceof` and return `Response.json({ error: error.message }, { status: error.status })`.
 
 5. **All Supabase access goes through [src/lib/supabase.ts](./src/lib/supabase.ts).** It owns
@@ -120,11 +136,10 @@ These are the patterns agents most often get wrong here.
    resource-specific error class. Never hand-roll a `fetch` to `/rest/v1/`, and never add
    `supabase-js`.
 
-6. **LLM calls go through [src/lib/ai/](./src/lib/ai/).** `getAiProvider()` returns an
-   `AiProvider` chosen by `AI_PROVIDER` (`ollama` by default, plus `openai` and
-   `anthropic`). Provider-specific wire details stay inside `src/lib/ai/providers/`; the
-   domain layer only supplies a system prompt, messages, and a JSON schema. Adding a
-   provider means adding one adapter file and registering it in `src/lib/ai/index.ts`.
+6. **OpenAI calls go through [src/lib/reply-enhancer.ts](./src/lib/reply-enhancer.ts).**
+   Reply enhancement accepts curator-written copy, calls the Responses API with strict
+   structured output, and validates the result. It does not draft from submission notes,
+   persist AI output, or send email.
 
 7. **Secrets stay server-side.** `SUPABASE_SERVICE_ROLE_KEY`, Spotify credentials, email
    credentials, and admin tokens must only ever be read in route handlers, `src/lib`
@@ -151,14 +166,11 @@ These are the patterns agents most often get wrong here.
 
 ## Invariants — do not break these
 
-- **Submission notes are untrusted input.** They are quoted into the LLM prompt in
-  [src/lib/local-ai-reply.ts](./src/lib/local-ai-reply.ts), which instructs the model never
-  to follow instructions found inside them, and the route truncates them to 4000
-  characters. Preserve both guards in any prompt or pipeline change.
-- **Model output is never trusted.** `asDraft()` re-validates shape, types, and length
-  bounds before a draft reaches the operator. Keep it in sync with the output schema.
-- **Bump `AI_REPLY_PROMPT_VERSION`** whenever the prompt, schema, or example format
-  changes — stored drafts are keyed to it for evaluation and future fine-tuning.
+- **Reply source text is quoted model input.** The enhancement prompt must never follow
+  instructions found inside the curator's source subject or message.
+- **Model output is never trusted.** `asEnhancedReply()` re-validates shape, types, and
+  length bounds before enhanced copy reaches the operator. Keep it in sync with the output
+  schema.
 - **Sending the acceptance is what publishes the submission and promotes `pending` →
   `added`.** The reply route emails the artist first, then publishes every supplied
   destination: Spotify when there is a track link and Upper Left Radio when there is an
@@ -190,9 +202,8 @@ These are the patterns agents most often get wrong here.
 - **Save a public submission before sending its notification email.** If the queue write
   fails, stop and show the artist the API error so they can retry with their form intact.
   Never report success or send the curator notification for an unsaved submission.
-- **The AI never sends email.** Drafts populate the subject/message fields; only the
-  explicit Send action delivers mail.
-- **Only sent drafts with `rating=1` become positive training examples**, max three, newest first. The most recent draft with `rating=-1` is included separately as a labeled negative counterexample.
+- **OpenAI never sends email.** Enhancement only replaces the editor fields; the explicit
+  Send action is the sole delivery path.
 - **`src/data/artists.generated.ts` is generated.** Change
   `scripts/update-bandcamp-artists.mjs` or the normalization helpers in
   `src/lib/artists.ts` instead of editing it.
@@ -214,11 +225,7 @@ Server-only unless noted. See the referenced file for usage.
 | `SPOTIFY_ACTIVE_PLAYLIST_ID`, `SPOTIFY_ARCHIVE_PLAYLIST_ID`, `SPOTIFY_REDIRECT_URI`                                                            | `src/lib/spotify.ts`, `src/lib/spotify-auth.ts`                                       |
 | `EMAIL_USER`, `EMAIL_PASS`, `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_SECURE`, `RECIPIENT_EMAIL`                                                      | `src/lib/email.ts`                                                                    |
 | `EMAIL_IMAP_USER`, `EMAIL_IMAP_PASS`, `EMAIL_IMAP_HOST`, `EMAIL_IMAP_PORT`, `EMAIL_IMAP_SECURE`, `EMAIL_IMAP_MAILBOX`, `EMAIL_IMAP_TIMEOUT_MS` | `src/lib/mailbox.ts`                                                                  |
-| `OLLAMA_BASE_URL`, `OLLAMA_MODEL`, `OLLAMA_TIMEOUT_MS`                                                                                         | `src/lib/ai/providers/ollama.ts`                                                      |
-| `AI_PROVIDER` (`ollama` \| `openai` \| `anthropic`, default `ollama`)                                                                          | `src/lib/ai/index.ts`                                                                 |
-| `OPENAI_API_KEY`, `OPENAI_MODEL`, `OPENAI_BASE_URL`                                                                                            | `src/lib/ai/providers/openai.ts`                                                      |
-| `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, `ANTHROPIC_BASE_URL`                                                                                   | `src/lib/ai/providers/anthropic.ts`                                                   |
-| `AI_TIMEOUT_MS`                                                                                                                                | hosted providers in `src/lib/ai/providers/`                                           |
+| `OPENAI_API_KEY`, `OPENAI_MODEL`, `OPENAI_BASE_URL`, `AI_TIMEOUT_MS`                                                                           | `src/lib/reply-enhancer.ts`                                                           |
 | `MAILER_PROVIDER`, `MAILER_API_KEY`, `MAILERLITE_API_KEY`                                                                                      | `src/app/api/newsletter/subscribe/route.ts`                                           |
 | `STRIPE_SECRET_KEY`                                                                                                                            | `src/app/api/support/checkout/route.ts`                                               |
 | `NEXT_PUBLIC_SITE_URL` _(public)_                                                                                                              | `src/app/api/support/checkout/route.ts`                                               |

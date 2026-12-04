@@ -2,7 +2,6 @@ import { NextRequest } from "next/server";
 import { revalidatePath } from "next/cache";
 import { AdminAuthError, assertAdminRequest } from "@/lib/admin-auth";
 import { addRatedTrackToActivePlaylist } from "@/lib/active-playlist";
-import { completeAiReplyDraft } from "@/lib/ai-reply-drafts";
 import { EmailServiceError, sendSiteEmail } from "@/lib/email";
 import { activePlaylistHasTrack, getSpotifyTrackFromUrl } from "@/lib/spotify";
 import {
@@ -52,14 +51,12 @@ export async function POST(
     const body = (await req.json()) as {
       subject?: unknown;
       message?: unknown;
-      draftId?: unknown;
       trackRating?: unknown;
     };
     const subject =
       asTrimmedString(body.subject) ||
       `Re: Upper Left Indie submission from ${submission.artist_name}`;
     const message = asTrimmedString(body.message);
-    const draftId = asTrimmedString(body.draftId);
     const trackRating = isTrackRating(body.trackRating)
       ? body.trackRating
       : DEFAULT_TRACK_RATING;
@@ -201,8 +198,8 @@ export async function POST(
     try {
       updatedSubmission = await updateSubmission(id, updates);
     } catch (error) {
-      // Same reasoning as the training example below: the mail is already
-      // gone, so a bookkeeping failure must not surface as a failed send.
+      // The mail is already gone, so a bookkeeping failure must not surface
+      // as a failed send and invite a duplicate email.
       console.error("sent reply could not be recorded", error);
       submissionSaved = false;
     }
@@ -212,29 +209,9 @@ export async function POST(
       revalidatePath("/radio");
     }
 
-    let trainingSaved: boolean | null = null;
-
-    if (draftId) {
-      try {
-        await completeAiReplyDraft({
-          id: draftId,
-          submissionId: submission.id,
-          finalSubject: subject,
-          finalMessage: message,
-        });
-        trainingSaved = true;
-      } catch (error) {
-        // The email has already been sent. Report the logging failure without
-        // returning an error that could cause the curator to send it twice.
-        console.error("sent reply training example could not be saved", error);
-        trainingSaved = false;
-      }
-    }
-
     return Response.json({
       success: true,
       submission: updatedSubmission,
-      trainingSaved,
       playlistAdded,
       radioPublished,
       ratingSaved,

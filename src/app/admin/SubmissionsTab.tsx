@@ -4,20 +4,17 @@ import { FaSpotify } from "react-icons/fa";
 import {
   FiAlertTriangle,
   FiCheck,
-  FiCpu,
   FiExternalLink,
   FiMail,
   FiPause,
   FiPlay,
   FiRefreshCw,
-  FiThumbsDown,
-  FiThumbsUp,
+  FiZap,
   FiX,
 } from "react-icons/fi";
 import { StarRating } from "./StarRating";
 import { formatDate, getSpotifyAppTrackUrl } from "./helpers";
 import type {
-  AiReplyFeedbackTag,
   PreviewState,
   ReplyDraft,
   Submission,
@@ -25,30 +22,6 @@ import type {
 } from "./types";
 
 const STATUS_FILTERS = ["pending", "added", "rejected", "all"] as const;
-
-const POSITIVE_FEEDBACK_TAGS: Array<{
-  value: AiReplyFeedbackTag;
-  label: string;
-}> = [
-  { value: "insightful-specific", label: "Insightful / specific" },
-  { value: "right-tone", label: "Right tone" },
-  { value: "concise", label: "Concise" },
-  { value: "ready-to-send", label: "Ready to send" },
-];
-
-const NEGATIVE_FEEDBACK_TAGS: Array<{
-  value: AiReplyFeedbackTag;
-  label: string;
-}> = [
-  { value: "too-generic", label: "Too generic" },
-  { value: "repeats-submission", label: "Repeats submission" },
-  { value: "invented-details", label: "Invented details" },
-  { value: "missed-detail", label: "Missed key detail" },
-  { value: "wrong-tone", label: "Wrong tone" },
-  { value: "too-promotional", label: "Too promotional" },
-  { value: "too-long", label: "Too long" },
-  { value: "awkward-wording", label: "Awkward wording" },
-];
 
 type SubmissionsTabProps = {
   submissions: Submission[];
@@ -66,12 +39,7 @@ type SubmissionsTabProps = {
   onAddToPlaylist: (submission: Submission) => void;
   onPublishToRadio: (submission: Submission) => void;
   onReject: (id: string) => void;
-  onGenerateReply: (submission: Submission) => void;
-  onRateDraft: (
-    submission: Submission,
-    rating: -1 | 1,
-    feedbackTags?: AiReplyFeedbackTag[]
-  ) => void;
+  onEnhanceReply: (submission: Submission) => void;
   onSendReply: (submission: Submission) => void;
   onTogglePreview: (submission: Submission) => void;
   onToggleStreamingPreview: (submission: Submission) => void;
@@ -90,8 +58,7 @@ function SubmissionCard({
   onAddToPlaylist,
   onPublishToRadio,
   onReject,
-  onGenerateReply,
-  onRateDraft,
+  onEnhanceReply,
   onSendReply,
   onTogglePreview,
   onToggleStreamingPreview,
@@ -105,8 +72,7 @@ function SubmissionCard({
 >) {
   const replyDraft = getReplyDraft(submission);
   const replyWorkingId = `reply-${submission.id}`;
-  const draftWorkingId = `draft-${submission.id}`;
-  const ratingWorkingId = `rating-${submission.id}`;
+  const enhanceWorkingId = `enhance-${submission.id}`;
   const hasReplied = Boolean(submission.replied_at);
   const isOnPlaylist = Boolean(submission.active_playlist_added_at);
   const hasSpotifyLink = Boolean(submission.song_link);
@@ -117,7 +83,6 @@ function SubmissionCard({
   const isOnRadio = Boolean(submission.radio_published_at);
   const isInReview = submission.status === "pending";
   const canAccept = isInReview && !hasReplied;
-  const canDraftAcceptance = canAccept && hasSpotifyLink;
   // The acceptance adds the track itself, so a replied submission that never
   // reached the playlist is a failed insert waiting to be retried.
   const needsPlaylistRepair =
@@ -134,32 +99,6 @@ function SubmissionCard({
   const isStreamingPreviewLoading = loadingPreviewKey === streamingPreviewKey;
   const isCurrentStreamingPreview =
     currentPreviewTrackUri === streamingPreviewKey && isPreviewPlaying;
-  const feedbackTags =
-    replyDraft.aiRating === 1
-      ? POSITIVE_FEEDBACK_TAGS
-      : replyDraft.aiRating === -1
-        ? NEGATIVE_FEEDBACK_TAGS
-        : [];
-
-  function rateDraft(rating: -1 | 1) {
-    onRateDraft(
-      submission,
-      rating,
-      replyDraft.aiRating === rating ? (replyDraft.aiFeedbackTags ?? []) : []
-    );
-  }
-
-  function toggleFeedbackTag(tag: AiReplyFeedbackTag) {
-    if (replyDraft.aiRating !== 1 && replyDraft.aiRating !== -1) return;
-
-    const current = replyDraft.aiFeedbackTags ?? [];
-    const next = current.includes(tag)
-      ? current.filter((value) => value !== tag)
-      : [...current, tag];
-
-    onRateDraft(submission, replyDraft.aiRating, next);
-  }
-
   return (
     <article
       className={`rounded-md border p-5 shadow-soft ${
@@ -366,20 +305,6 @@ function SubmissionCard({
               <FiCheck size={16} />
               Add to Playlist
             </button>
-          ) : canDraftAcceptance ? (
-            <button
-              type="button"
-              onClick={() => onGenerateReply(submission)}
-              disabled={
-                workingId === submission.id || workingId === draftWorkingId
-              }
-              className="inline-flex items-center gap-2 rounded-full bg-moss px-5 py-3 text-sm font-bold uppercase tracking-[0.1em] text-paper transition hover:bg-ink disabled:opacity-60"
-            >
-              <FiCpu size={16} />
-              {workingId === draftWorkingId
-                ? "Drafting..."
-                : "Draft Acceptance"}
-            </button>
           ) : null}
           {needsRadioRepair ? (
             <button
@@ -398,7 +323,7 @@ function SubmissionCard({
             type="button"
             onClick={() => onReject(submission.id)}
             disabled={
-              workingId === submission.id || workingId === draftWorkingId
+              workingId === submission.id || workingId === enhanceWorkingId
             }
             className="inline-flex items-center gap-2 rounded-full border border-ink/15 px-5 py-3 text-sm font-bold uppercase tracking-[0.1em] text-ink transition hover:border-clay hover:text-clay disabled:opacity-60"
           >
@@ -436,101 +361,22 @@ function SubmissionCard({
           <div className="flex flex-wrap items-center gap-2 rounded-md border border-ink/10 bg-white/60 p-3">
             <button
               type="button"
-              onClick={() => onGenerateReply(submission)}
-              disabled={!canDraftAcceptance || workingId === draftWorkingId}
+              onClick={() => onEnhanceReply(submission)}
+              disabled={
+                !replyDraft.subject.trim() ||
+                !replyDraft.message.trim() ||
+                workingId === enhanceWorkingId
+              }
               className="inline-flex items-center gap-2 rounded-full border border-clay/40 px-4 py-2 text-sm font-bold text-clay transition hover:border-ink hover:text-ink disabled:opacity-60"
             >
-              <FiCpu size={16} />
-              {workingId === draftWorkingId
-                ? "Drafting..."
-                : !canDraftAcceptance
-                  ? "Acceptance Drafting Unavailable"
-                  : replyDraft.aiDraftId
-                    ? "Regenerate AI Draft"
-                    : "Draft with AI"}
+              <FiZap size={16} />
+              {workingId === enhanceWorkingId ? "Enhancing..." : "Enhance"}
             </button>
-            {replyDraft.aiDraftId ? (
-              <>
-                <span className="text-xs font-bold uppercase tracking-[0.1em] text-ink/45">
-                  Training feedback
-                </span>
-                <button
-                  type="button"
-                  onClick={() => rateDraft(1)}
-                  disabled={workingId === ratingWorkingId}
-                  aria-pressed={replyDraft.aiRating === 1}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-2 text-sm font-bold transition disabled:opacity-60 ${
-                    replyDraft.aiRating === 1
-                      ? "border-moss bg-moss text-paper"
-                      : "border-ink/15 text-ink hover:border-moss hover:text-moss"
-                  }`}
-                >
-                  <FiThumbsUp size={15} />
-                  Good
-                </button>
-                <button
-                  type="button"
-                  onClick={() => rateDraft(-1)}
-                  disabled={workingId === ratingWorkingId}
-                  aria-pressed={replyDraft.aiRating === -1}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-2 text-sm font-bold transition disabled:opacity-60 ${
-                    replyDraft.aiRating === -1
-                      ? "border-clay bg-clay text-paper"
-                      : "border-ink/15 text-ink hover:border-clay hover:text-clay"
-                  }`}
-                >
-                  <FiThumbsDown size={15} />
-                  Needs Work
-                </button>
-                {feedbackTags.length ? (
-                  <div className="basis-full border-t border-ink/10 pt-3">
-                    <p className="text-xs font-bold uppercase tracking-[0.1em] text-ink/45">
-                      {replyDraft.aiRating === 1
-                        ? "What worked?"
-                        : "What needs work?"}
-                    </p>
-                    <div className="mt-2 flex flex-wrap gap-2">
-                      {feedbackTags.map((tag) => {
-                        const isSelected = (
-                          replyDraft.aiFeedbackTags ?? []
-                        ).includes(tag.value);
-
-                        return (
-                          <button
-                            key={tag.value}
-                            type="button"
-                            onClick={() => toggleFeedbackTag(tag.value)}
-                            disabled={workingId === ratingWorkingId}
-                            aria-pressed={isSelected}
-                            className={`rounded-full border px-3 py-1.5 text-xs font-bold transition disabled:opacity-60 ${
-                              isSelected
-                                ? replyDraft.aiRating === 1
-                                  ? "border-moss bg-moss/10 text-moss"
-                                  : "border-clay bg-clay/10 text-clay"
-                                : "border-ink/15 text-ink/60 hover:border-ink/40 hover:text-ink"
-                            }`}
-                          >
-                            {tag.label}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                ) : null}
-              </>
-            ) : (
-              <span className="text-xs leading-5 text-ink/50">
-                {!isInReview
-                  ? "This submission has left the review queue."
-                  : !hasSpotifyLink
-                    ? "Write the radio acceptance here. AI drafting currently uses Spotify playlist wording."
-                    : isOnPlaylist
-                      ? "The result fills the editor but never sends automatically."
-                      : "The result fills the editor. Sending it adds the track to the playlist."}
-              </span>
-            )}
+            <span className="text-xs leading-5 text-ink/50">
+              OpenAI polishes your text but never sends it automatically.
+            </span>
           </div>
-          {canDraftAcceptance ? (
+          {canAccept ? (
             <div className="flex flex-wrap items-center gap-3 rounded-md border border-ink/10 bg-white/60 p-3">
               <span className="text-xs font-bold uppercase tracking-[0.1em] text-ink/45">
                 {hasSpotifyLink && hasRadioAudio
@@ -561,7 +407,7 @@ function SubmissionCard({
               type="button"
               onClick={() => onSendReply(submission)}
               disabled={
-                workingId === replyWorkingId || workingId === draftWorkingId
+                workingId === replyWorkingId || workingId === enhanceWorkingId
               }
               className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-bold uppercase tracking-[0.1em] text-paper transition hover:bg-clay disabled:opacity-60"
             >

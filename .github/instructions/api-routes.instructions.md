@@ -74,7 +74,7 @@ export async function POST(
   complete, actionable sentences ("Add the track to the playlist before drafting a reply.").
 - **Business logic belongs in `src/lib`.** Route handlers orchestrate: authenticate,
   validate, call helpers, shape the response. Supabase access goes through
-  `@/lib/supabase`; LLM calls go through `@/lib/ai`.
+  `@/lib/supabase`; OpenAI calls go through `@/lib/reply-enhancer`.
 - Choose status codes deliberately: 400 invalid input, 401 auth, 404 missing resource,
   409 wrong state for the operation, 502/504 upstream failure or timeout.
 - **Never log or return secrets**, raw upstream error bodies containing credentials, or

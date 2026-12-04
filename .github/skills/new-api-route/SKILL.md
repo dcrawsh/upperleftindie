@@ -4,6 +4,7 @@ description: "Scaffold a new Next.js API route handler following this repo's con
 disable-model-invocation: true
 argument-hint: "e.g. POST /api/admin/submissions/[id]/reject that sets status to rejected"
 ---
+
 # New API Route
 
 Create a new route handler for: **$ARGUMENTS**
@@ -18,7 +19,7 @@ If the method, path, request body, or response shape is unclear, ask before writ
 2. **Decide placement.** Anything operator-only belongs under `src/app/api/admin/**` and
    must call `assertAdminRequest(req)`.
 3. **Check `src/lib` for an existing helper.** Reuse `submissions.ts`, `spotify.ts`,
-   `ai-reply-drafts.ts`, or `email.ts` rather than writing new fetch logic in the route.
+   `reply-enhancer.ts`, or `email.ts` rather than writing new fetch logic in the route.
    If new data access is needed, add it to the relevant `src/lib` module following that
    module's wrapper and error-class pattern.
 4. **Write the handler** in `src/app/api/<path>/route.ts`:

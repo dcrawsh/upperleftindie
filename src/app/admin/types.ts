@@ -46,20 +46,6 @@ export type PlaylistTrack = {
 
 export type TrackRating = 1 | 2 | 3 | 4 | 5;
 
-export type AiReplyFeedbackTag =
-  | "insightful-specific"
-  | "right-tone"
-  | "concise"
-  | "ready-to-send"
-  | "too-generic"
-  | "repeats-submission"
-  | "invented-details"
-  | "missed-detail"
-  | "wrong-tone"
-  | "too-promotional"
-  | "too-long"
-  | "awkward-wording";
-
 export type ActivePlaylistTrack = PlaylistTrack & { rating: TrackRating };
 
 export type Tab = "submissions" | "mail" | "playlist" | "radio" | "archive";
@@ -95,9 +81,6 @@ export type ReplyDraft = {
   isOpen: boolean;
   subject: string;
   message: string;
-  aiDraftId?: string;
-  aiRating?: -1 | 0 | 1;
-  aiFeedbackTags?: AiReplyFeedbackTag[];
   /** Playlist rating applied when the acceptance is sent; 3 stars when unset. */
   trackRating?: TrackRating;
 };
