@@ -1738,8 +1738,8 @@ export const artists: Artist[] = [
     "name": "The Quick & Easy Boys",
     "location": "Portland, Oregon",
     "bandcampUrl": "https://thequickandeasyboys.bandcamp.com/",
-    "image": "https://f4.bcbits.com/img/0037450242_10.jpg",
-    "bio": "The Quick & Easy Boys are a power-trio from Portland, OR. They play rock and roll...and they do it well.",
+    "image": "https://f4.bcbits.com/img/0048996217_10.jpg",
+    "bio": "The Quick & Easy Boys are a power-trio from Portland, OR. Too weird to fit in since 2004.",
     "submittedGenre": "Rock",
     "tags": [
       "Rock"
@@ -1750,8 +1750,8 @@ export const artists: Artist[] = [
         "url": "https://thequickandeasyboys.bandcamp.com/"
       },
       {
-        "label": "thequickandeasyboys.com",
-        "url": "http://www.thequickandeasyboys.com"
+        "label": "Instagram",
+        "url": "http://instagram.com/thequickandeasyboys"
       },
       {
         "label": "Facebook",
@@ -2604,7 +2604,7 @@ export const artists: Artist[] = [
     "name": "Sanity Please",
     "location": "Portland, Oregon",
     "bandcampUrl": "https://sanityplease.bandcamp.com/",
-    "image": "https://f4.bcbits.com/img/0034462398_10.jpg",
+    "image": "https://f4.bcbits.com/img/0048980268_10.jpg",
     "bio": "Roland T. Wingwood (Guitars/Vocals) River Hollis (Bass/Vocals) Gavin Sauls (Drums)",
     "submittedGenre": "Indie Rock",
     "tags": [
@@ -2621,6 +2621,11 @@ export const artists: Artist[] = [
       }
     ],
     "releases": [
+      {
+        "title": "Depression Aphrodisiac",
+        "type": "album",
+        "url": "https://sanityplease.bandcamp.com/album/depression-aphrodisiac"
+      },
       {
         "title": "Mind Changer",
         "type": "album",
@@ -2642,7 +2647,7 @@ export const artists: Artist[] = [
     "name": "meredith smith",
     "location": "Seattle, Washington",
     "bandcampUrl": "https://meredithsmith.bandcamp.com/",
-    "image": "https://f4.bcbits.com/img/0048403154_100.png\",\"https_url\":\"https://f4.bcbits.com/img/0048403154_100.png\",\"format\":100,\"width\":975,\"height\":180},\"paypal_image\":{\"image_id\":48403154,\"url\":\"https://f4.bcbits.com/img/0048403154_101.jpg\",\"https_url\":\"https://f4.bcbits.com/img/0048403154_101.jpg\",\"format\":101,\"width\":488,\"height\":90},\"using_map\":null,\"area_tags\":null},\"header_phone\":null,\"design\":{\"bg_color\":\"F5F6F2\",\"text_color\":\"44371B\",\"secondary_text_color\":\"888888\",\"link_color\":\"44371B\",\"body_color\":\"F5F6F2\",\"hd_ft_color\":\"B8BBAD\",\"navbar_bg_color\":\"F2F2F2\",\"invert_iconography\":null,\"tile_bg\":null,\"bg_halign\":\"l\",\"bg_image_id\":null,\"bg_file_name\":null,\"defaultbg\":false,\"bg_fixed\":null,\"bg_behavior\":\"r\"},\"currency\":\"USD\",\"fan_email\":null,\"thanks_enabled\":1,\"reviews_enabled\":1,\"is_label\":false,\"has_label\":true,\"paypal_matching_label_id\":null,\"merch_enabled\":true,\"google_analytics_id\":null,\"has_recommendations\":false,\"has_tralbums\":true,\"has_public_tralbums\":true,\"has_public_merch\":true,\"has_any_downloads\":true,\"has_discounts\":false,\"has_download_codes\":true,\"has_policies\":false,\"sites\":[],\"navbar_items\":[{\"url\":\"/music\",\"title\":\"music\",\"nav_type\":\"m\"},{\"url\":\"/merch\",\"title\":\"merch\",\"nav_type\":\"p\"},{\"url\":\"/live\",\"title\":\"live",
+    "image": "https://f4.bcbits.com/img/0048974393_10.jpg",
     "bio": "Seattle-based twee helmed by Meredith Smith. Full band shows in PNW. See also Twilight Diners.",
     "submittedGenre": "Indie Rock",
     "tags": [
