@@ -2296,7 +2296,7 @@ export const artists: Artist[] = [
     "location": "Portland, Oregon",
     "bandcampUrl": "https://bonusroomband.bandcamp.com/",
     "image": "https://f4.bcbits.com/img/0035689173_10.jpg",
-    "bio": "Upcoming Shows - 12/3/26 @ The Showdown GET TIX HERE! www.showdownpdx.com/tm-event/nug-how-strange-it-is-and-bonus-room/ BEN-CHRIS-DERRIN-ERIK-WES Feel good band of the summer. Portland, Oregon ... more",
+    "bio": "Postpunk-ish band from Portland, Oregon. \"Live from Fortress Galaxy\" EP coming soon. BEN-CHRIS-DERRIN-ERIK-WES",
     "submittedGenre": "Indie Rock",
     "tags": [
       "Indie Rock"
@@ -4250,6 +4250,59 @@ export const artists: Artist[] = [
         "title": "Kill Your Darlings",
         "type": "album",
         "url": "https://charlesandritchie.bandcamp.com/album/kill-your-darlings"
+      }
+    ]
+  },
+  {
+    "name": "Human Hollow",
+    "location": "Portland, Oregon",
+    "bandcampUrl": "https://humanhollowmusic.bandcamp.com/",
+    "image": "https://f4.bcbits.com/img/0048625582_10.jpg",
+    "bio": "Human Hollow is a Portland-based dark-synthpop act composed of Austin McKee (AKA Nomenclature) & Lucia Luna. Formed in the spring of 2024, this darkwave duo delivers a mix of Industrial-infused synthpop, post punk, dreamwave, alternative rock. Ethereal vocals, haunting hooks, and atmospheric synths are led by driving basslines and 80s-style drums. ... more",
+    "submittedGenre": "Alternative",
+    "tags": [
+      "Alternative"
+    ],
+    "links": [
+      {
+        "label": "Bandcamp",
+        "url": "https://humanhollowmusic.bandcamp.com/"
+      },
+      {
+        "label": "linktr.ee",
+        "url": "https://linktr.ee/Humanhollowmusic"
+      }
+    ],
+    "releases": [
+      {
+        "title": "Sulfur",
+        "type": "track",
+        "url": "https://humanhollowmusic.bandcamp.com/track/sulfur"
+      },
+      {
+        "title": "Red Rover",
+        "type": "track",
+        "url": "https://humanhollowmusic.bandcamp.com/track/red-rover"
+      },
+      {
+        "title": "Could You Feel It Again?",
+        "type": "track",
+        "url": "https://humanhollowmusic.bandcamp.com/track/could-you-feel-it-again"
+      },
+      {
+        "title": "Eraser",
+        "type": "album",
+        "url": "https://humanhollowmusic.bandcamp.com/album/eraser"
+      },
+      {
+        "title": "Delgado",
+        "type": "album",
+        "url": "https://humanhollowmusic.bandcamp.com/album/delgado"
+      },
+      {
+        "title": "Playing Dead",
+        "type": "album",
+        "url": "https://humanhollowmusic.bandcamp.com/album/playing-dead"
       }
     ]
   }
