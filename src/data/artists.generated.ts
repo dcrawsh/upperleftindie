@@ -3155,6 +3155,11 @@ export const artists: Artist[] = [
     ],
     "releases": [
       {
+        "title": "Prayer",
+        "type": "track",
+        "url": "https://venusmoons.bandcamp.com/track/prayer"
+      },
+      {
         "title": "Moms Want to Have Fun",
         "type": "track",
         "url": "https://venusmoons.bandcamp.com/track/moms-want-to-have-fun"
@@ -4303,6 +4308,45 @@ export const artists: Artist[] = [
         "title": "Playing Dead",
         "type": "album",
         "url": "https://humanhollowmusic.bandcamp.com/album/playing-dead"
+      }
+    ]
+  },
+  {
+    "name": "Claire Conway",
+    "location": "Seattle, Washington",
+    "bandcampUrl": "https://claireconway.bandcamp.com/",
+    "image": "https://f4.bcbits.com/img/0026519175_10.jpg",
+    "bio": "",
+    "submittedGenre": "Indie Folk",
+    "tags": [
+      "Indie Folk"
+    ],
+    "links": [
+      {
+        "label": "Bandcamp",
+        "url": "https://claireconway.bandcamp.com/"
+      }
+    ],
+    "releases": [
+      {
+        "title": "Psychic",
+        "type": "album",
+        "url": "https://claireconway.bandcamp.com/album/psychic"
+      },
+      {
+        "title": "Banks",
+        "type": "track",
+        "url": "https://claireconway.bandcamp.com/track/banks"
+      },
+      {
+        "title": "Faraway Cars",
+        "type": "track",
+        "url": "https://claireconway.bandcamp.com/track/faraway-cars"
+      },
+      {
+        "title": "Be Good EP",
+        "type": "album",
+        "url": "https://claireconway.bandcamp.com/album/be-good-ep"
       }
     ]
   }
