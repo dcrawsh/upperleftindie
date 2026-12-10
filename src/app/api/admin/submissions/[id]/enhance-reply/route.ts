@@ -48,6 +48,20 @@ export async function POST(
       contactName: submission.contact_name.trim(),
       artistName: submission.artist_name.trim(),
       trackTitle: submission.track_title?.trim() ?? "",
+      bio: submission.artist_bio?.trim() ?? "",
+      submissionDetails: [
+        submission.genre && `Genre: ${submission.genre.trim()}`,
+        submission.city && submission.region
+          ? `Location: ${submission.city.trim()}, ${submission.region.trim()}`
+          : submission.city?.trim() || submission.region?.trim(),
+        submission.notes?.trim() && `Artist notes: ${submission.notes.trim()}`,
+        submission.song_link && `Track link: ${submission.song_link.trim()}`,
+        submission.bandcamp_link &&
+          `Bandcamp: ${submission.bandcamp_link.trim()}`,
+        submission.social_link && `Social: ${submission.social_link.trim()}`,
+      ]
+        .filter(Boolean)
+        .join("\n"),
       subject,
       message,
     });
