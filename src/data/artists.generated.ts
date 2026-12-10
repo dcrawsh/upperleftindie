@@ -1772,7 +1772,7 @@ export const artists: Artist[] = [
     "name": "fields of silver",
     "location": "Portland, Oregon",
     "bandcampUrl": "https://fieldsofsilver.bandcamp.com/",
-    "image": "https://f4.bcbits.com/img/a4280926581_10.jpg",
+    "image": "https://f4.bcbits.com/img/0042372437_10.jpg",
     "bio": "grunge-y folk from the PNW",
     "submittedGenre": "Folk",
     "tags": [
@@ -1796,7 +1796,32 @@ export const artists: Artist[] = [
       {
         "title": "delicate flowers & bloody demos",
         "type": "album",
-        "url": "https://fieldsofsilver.bandcamp.com/album/delicate-flowers-bloody-demos/"
+        "url": "https://fieldsofsilver.bandcamp.com/album/delicate-flowers-bloody-demos"
+      },
+      {
+        "title": "delicate flowers & bloody teeth",
+        "type": "album",
+        "url": "https://fieldsofsilver.bandcamp.com/album/delicate-flowers-bloody-teeth"
+      },
+      {
+        "title": "fear of falling",
+        "type": "album",
+        "url": "https://fieldsofsilver.bandcamp.com/album/fear-of-falling"
+      },
+      {
+        "title": "song for a broken man / underground",
+        "type": "album",
+        "url": "https://fieldsofsilver.bandcamp.com/album/song-for-a-broken-man-underground"
+      },
+      {
+        "title": "flashes",
+        "type": "track",
+        "url": "https://fieldsofsilver.bandcamp.com/track/flashes-4"
+      },
+      {
+        "title": "summer rain",
+        "type": "track",
+        "url": "https://fieldsofsilver.bandcamp.com/track/summer-rain-3"
       }
     ]
   },
@@ -2389,9 +2414,9 @@ export const artists: Artist[] = [
     "bandcampUrl": "https://killmer.bandcamp.com/",
     "image": "https://f4.bcbits.com/img/0035077765_10.jpg",
     "bio": "Killmer is a 3-piece rock band that packages the intensity of punk rock, the soul of blues, and the loud riffs of rock & roll into their unique sound. With dual lead vocalists, they create rich harmonies over energetic rhythmic grooves. For fans of White Denim, Ty Segall, King Gizzard and the Lizard Wizard, and Wand. ... more",
-    "submittedGenre": "Rock",
+    "submittedGenre": "Psych / Psychedelic",
     "tags": [
-      "Rock"
+      "Psych / Psychedelic"
     ],
     "links": [
       {
@@ -3661,6 +3686,11 @@ export const artists: Artist[] = [
     ],
     "releases": [
       {
+        "title": "Nightmare on Yelm Street",
+        "type": "track",
+        "url": "https://generifus.bandcamp.com/track/nightmare-on-yelm-street-2"
+      },
+      {
         "title": "Bird Beak",
         "type": "album",
         "url": "https://generifus.bandcamp.com/album/bird-beak"
@@ -3684,11 +3714,6 @@ export const artists: Artist[] = [
         "title": "Live in LA March 1st, 2020",
         "type": "album",
         "url": "https://generifus.bandcamp.com/album/live-in-la-march-1st-2020"
-      },
-      {
-        "title": "Songs About Nothing",
-        "type": "album",
-        "url": "https://generifus.bandcamp.com/album/songs-about-nothing"
       }
     ]
   },
@@ -4349,5 +4374,97 @@ export const artists: Artist[] = [
         "url": "https://claireconway.bandcamp.com/album/be-good-ep"
       }
     ]
+  },
+  {
+    "name": "Glass Rabbit",
+    "location": "Portland, Oregon",
+    "bandcampUrl": "https://glassrabbit.bandcamp.com/",
+    "image": "https://f4.bcbits.com/img/0048695038_10.jpg",
+    "bio": "A Portland, OR based band with a little shoegaze, a bit of psychedelia, and plenty of rock n roll riffs.",
+    "submittedGenre": "Shoegaze / Dream Pop",
+    "tags": [
+      "Shoegaze / Dream Pop"
+    ],
+    "links": [
+      {
+        "label": "Bandcamp",
+        "url": "https://glassrabbit.bandcamp.com/"
+      }
+    ],
+    "releases": [
+      {
+        "title": "Soft Explosion",
+        "type": "track",
+        "url": "https://glassrabbit.bandcamp.com/track/soft-explosion"
+      },
+      {
+        "title": "Damn Shame GLASS RABBIT",
+        "type": "track",
+        "url": "https://glassrabbit.bandcamp.com/track/damn-shame"
+      },
+      {
+        "title": "The Goo Sessions",
+        "type": "album",
+        "url": "https://glassrabbit.bandcamp.com/album/the-goo-sessions"
+      }
+    ]
+  },
+  {
+    "name": "David Ward",
+    "location": "Vancouver, British Columbia",
+    "bandcampUrl": "https://davidwardmusic.bandcamp.com/",
+    "image": "https://f4.bcbits.com/img/a0668035501_10.jpg",
+    "bio": "\"Imagine Jeff Buckley’s untethered falsetto with Stevie Wonder’s warm, grainy tenor...David Ward has mastered both, plus all points between. Ward is clearly a versatile and ambitious talent.\" Uncut",
+    "submittedGenre": "Alternative",
+    "tags": [
+      "Alternative"
+    ],
+    "links": [
+      {
+        "label": "Bandcamp",
+        "url": "https://davidwardmusic.bandcamp.com/"
+      },
+      {
+        "label": "davidwardmusic.com",
+        "url": "http://www.davidwardmusic.com"
+      },
+      {
+        "label": "Facebook",
+        "url": "http://www.facebook.com/davidwardmusic"
+      },
+      {
+        "label": "YouTube",
+        "url": "http://www.youtube.com/davidwardmusic"
+      },
+      {
+        "label": "Instagram",
+        "url": "http://www.instagram.com/davidwardmusic"
+      }
+    ],
+    "releases": [
+      {
+        "title": "In The Soil Beneath The Stones",
+        "type": "album",
+        "url": "https://davidwardmusic.bandcamp.com/album/in-the-soil-beneath-the-stones/"
+      }
+    ]
+  },
+  {
+    "name": "matheshall",
+    "location": "",
+    "bandcampUrl": "https://matheshall.bandcamp.com/",
+    "image": "https://f4.bcbits.com/img/blank.gif",
+    "bio": "",
+    "submittedGenre": "Indie Pop",
+    "tags": [
+      "Indie Pop"
+    ],
+    "links": [
+      {
+        "label": "Bandcamp",
+        "url": "https://matheshall.bandcamp.com/"
+      }
+    ],
+    "releases": []
   }
 ];
