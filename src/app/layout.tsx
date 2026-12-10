@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo_Narrow, Public_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Nav from "./components/Nav";
 import RadioPlayer from "./components/RadioPlayer";
@@ -9,20 +9,19 @@ import { SITE_DESCRIPTION, SITE_URL } from "@/lib/site";
 const siteUrl = SITE_URL;
 const siteDescription = SITE_DESCRIPTION;
 
-// Figma foundations: Archivo Narrow for display, Public Sans for text. Weights
-// are limited to the four the design actually uses, and both faces are
-// self-hosted and subset by next/font to keep the payload small — the product
-// previously loaded no webfont at all.
-const displayFont = Archivo_Narrow({
-  subsets: ["latin"],
-  weight: ["600", "700"],
+// Figma foundations: Archivo Narrow for display, Public Sans for text. Keep
+// the Latin variable-font subsets in the repository so production builds do
+// not depend on Google Fonts being available at build time.
+const displayFont = localFont({
+  src: "./fonts/archivo-narrow-latin.woff2",
+  weight: "600 700",
   display: "swap",
   variable: "--font-display",
 });
 
-const textFont = Public_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const textFont = localFont({
+  src: "./fonts/public-sans-latin.woff2",
+  weight: "400 600",
   display: "swap",
   variable: "--font-text",
 });
