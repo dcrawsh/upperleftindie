@@ -266,7 +266,7 @@ export const artists: Artist[] = [
     "location": "Portland, Oregon",
     "bandcampUrl": "https://jochulina.bandcamp.com/",
     "image": "https://f4.bcbits.com/img/0041592040_10.jpg",
-    "bio": "pop music to fall from grace to <3",
+    "bio": "pop music for the falling apart<3",
     "submittedGenre": "Indie Pop",
     "tags": [
       "Indie Pop"
@@ -2565,6 +2565,11 @@ export const artists: Artist[] = [
       }
     ],
     "releases": [
+      {
+        "title": "Lex",
+        "type": "track",
+        "url": "https://stepskipper.bandcamp.com/track/lex"
+      },
       {
         "title": "Hot Surfaces",
         "type": "album",
