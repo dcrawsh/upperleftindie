@@ -4471,5 +4471,29 @@ export const artists: Artist[] = [
       }
     ],
     "releases": []
+  },
+  {
+    "name": "WOZE",
+    "location": "Portland, Oregon",
+    "bandcampUrl": "https://woze.bandcamp.com/",
+    "image": "https://f4.bcbits.com/img/a2235521987_10.jpg",
+    "bio": "track by WOZE",
+    "submittedGenre": "Indie Rock",
+    "tags": [
+      "Indie Rock"
+    ],
+    "links": [
+      {
+        "label": "Bandcamp",
+        "url": "https://woze.bandcamp.com/"
+      }
+    ],
+    "releases": [
+      {
+        "title": "Tornado Warning",
+        "type": "track",
+        "url": "https://woze.bandcamp.com/track/tornado-warning/"
+      }
+    ]
   }
 ];
