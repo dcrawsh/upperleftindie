@@ -1410,7 +1410,7 @@ export const artists: Artist[] = [
     "name": "The Eye See You's",
     "location": "Portland, Oregon",
     "bandcampUrl": "https://theeyeseeyous.bandcamp.com/",
-    "image": "https://f4.bcbits.com/img/a1236332031_10.jpg",
+    "image": "https://f4.bcbits.com/img/a2665819497_10.jpg",
     "bio": "Formed in 2024 in Portland, OR by dueling guitarist/vocalists John Rivers and Leila Siegel, as well as drummer David Orozco, the Eye See You's draw from an eclectic and diverse mix of influences to create a sound that is uniquely their own, bridging the gaps between virtuosity, emotional catharsis, danceability, lush guitar textures, and pure rock fury. ... more",
     "submittedGenre": "Rock",
     "tags": [
@@ -1424,9 +1424,9 @@ export const artists: Artist[] = [
     ],
     "releases": [
       {
-        "title": "Social Butterfly",
-        "type": "track",
-        "url": "https://theeyeseeyous.bandcamp.com/track/social-butterfly/"
+        "title": "Time For Turbulence",
+        "type": "album",
+        "url": "https://theeyeseeyous.bandcamp.com/album/time-for-turbulence/"
       }
     ]
   },
