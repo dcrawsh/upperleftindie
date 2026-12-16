@@ -265,8 +265,8 @@ export const artists: Artist[] = [
     "name": "Jochulina",
     "location": "Portland, Oregon",
     "bandcampUrl": "https://jochulina.bandcamp.com/",
-    "image": "https://f4.bcbits.com/img/0041592040_10.jpg",
-    "bio": "pop music for the falling apart<3",
+    "image": "https://f4.bcbits.com/img/0049248199_10.jpg",
+    "bio": "pop music<3",
     "submittedGenre": "Indie Pop",
     "tags": [
       "Indie Pop"
@@ -282,6 +282,11 @@ export const artists: Artist[] = [
       }
     ],
     "releases": [
+      {
+        "title": "whenudancewithme! (feat. Mikey Spirals) jochulina",
+        "type": "track",
+        "url": "https://jochulina.bandcamp.com/track/whenudancewithme-feat-mikey-spirals"
+      },
       {
         "title": "GLASS jochulina",
         "type": "track",
