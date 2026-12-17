@@ -4500,5 +4500,43 @@ export const artists: Artist[] = [
         "url": "https://woze.bandcamp.com/track/tornado-warning/"
       }
     ]
+  },
+  {
+    "name": "Bug Complex",
+    "location": "Portland, Oregon",
+    "bandcampUrl": "https://bugcomplex.bandcamp.com/",
+    "image": "https://f4.bcbits.com/img/0033178742_10.jpg",
+    "bio": "About Bug Complex Joel Ford - vocals, ukulele, electronics, tenor sax Heidi J. Aspuro - bari sax, trumpet, vocals Azalea Jane - bass, vocals, maybe even keyboard Charlie Kent-Barker IV - guitar Ragon Linde - drums, vocals Daniel Vega - alto sax, keyboard ... more",
+    "submittedGenre": "Alternative",
+    "tags": [
+      "Alternative"
+    ],
+    "links": [
+      {
+        "label": "Bandcamp",
+        "url": "https://bugcomplex.bandcamp.com/"
+      },
+      {
+        "label": "Facebook",
+        "url": "https://www.facebook.com/bug.complex"
+      }
+    ],
+    "releases": [
+      {
+        "title": "Your First Ocean",
+        "type": "track",
+        "url": "https://bugcomplex.bandcamp.com/track/your-first-ocean"
+      },
+      {
+        "title": "Set the Ladybugs Free",
+        "type": "track",
+        "url": "https://bugcomplex.bandcamp.com/track/set-the-ladybugs-free"
+      },
+      {
+        "title": "Belt Song",
+        "type": "track",
+        "url": "https://bugcomplex.bandcamp.com/track/belt-song"
+      }
+    ]
   }
 ];
