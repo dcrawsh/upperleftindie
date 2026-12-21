@@ -4538,5 +4538,29 @@ export const artists: Artist[] = [
         "url": "https://bugcomplex.bandcamp.com/track/belt-song"
       }
     ]
+  },
+  {
+    "name": "Compact 56",
+    "location": "Portland, Oregon",
+    "bandcampUrl": "https://compact56.bandcamp.com/",
+    "image": "https://f4.bcbits.com/img/a2790493719_10.jpg",
+    "bio": "8 track album",
+    "submittedGenre": "Punk",
+    "tags": [
+      "Punk"
+    ],
+    "links": [
+      {
+        "label": "Bandcamp",
+        "url": "https://compact56.bandcamp.com/"
+      }
+    ],
+    "releases": [
+      {
+        "title": "Your Future Is A Horror Story Written By Your Crimes",
+        "type": "album",
+        "url": "https://compact56.bandcamp.com/album/your-future-is-a-horror-story-written-by-your-crimes/"
+      }
+    ]
   }
 ];
