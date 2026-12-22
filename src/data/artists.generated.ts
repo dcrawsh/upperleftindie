@@ -2867,7 +2867,7 @@ export const artists: Artist[] = [
     "name": "mothershout",
     "location": "Vancouver, British Columbia",
     "bandcampUrl": "https://mothershout.bandcamp.com/",
-    "image": "https://f4.bcbits.com/img/0038164335_10.jpg",
+    "image": "https://f4.bcbits.com/img/0049360224_10.jpg",
     "bio": "mothershout is based in Vancouver, Canada. I operate a machine called music but am never sure what will come out. Everything is done for fun, and it's a bonus if you like it. Let me know if you do!",
     "submittedGenre": "Pop",
     "tags": [
@@ -2884,6 +2884,11 @@ export const artists: Artist[] = [
       }
     ],
     "releases": [
+      {
+        "title": "Tiny Little Sun",
+        "type": "track",
+        "url": "https://mothershout.bandcamp.com/track/tiny-little-sun"
+      },
       {
         "title": "The Storyteller's Son",
         "type": "track",
@@ -2908,11 +2913,6 @@ export const artists: Artist[] = [
         "title": "How It Be",
         "type": "track",
         "url": "https://mothershout.bandcamp.com/track/how-it-be"
-      },
-      {
-        "title": "Grow Up To Be Cowboys",
-        "type": "track",
-        "url": "https://mothershout.bandcamp.com/track/grow-up-to-be-cowboys"
       }
     ]
   },
@@ -4560,6 +4560,55 @@ export const artists: Artist[] = [
         "title": "Your Future Is A Horror Story Written By Your Crimes",
         "type": "album",
         "url": "https://compact56.bandcamp.com/album/your-future-is-a-horror-story-written-by-your-crimes/"
+      }
+    ]
+  },
+  {
+    "name": "Jacqueline Hyde",
+    "location": "Portland, Oregon",
+    "bandcampUrl": "https://jacquelinehyde.bandcamp.com/",
+    "image": "https://f4.bcbits.com/img/0037747313_10.jpg",
+    "bio": "i don't know what to say. listen if u like.",
+    "submittedGenre": "Indie Rock",
+    "tags": [
+      "Indie Rock"
+    ],
+    "links": [
+      {
+        "label": "Bandcamp",
+        "url": "https://jacquelinehyde.bandcamp.com/"
+      }
+    ],
+    "releases": [
+      {
+        "title": "truth",
+        "type": "album",
+        "url": "https://jacquelinehyde.bandcamp.com/album/truth"
+      },
+      {
+        "title": "end of august",
+        "type": "track",
+        "url": "https://jacquelinehyde.bandcamp.com/track/end-of-august"
+      },
+      {
+        "title": "Cheyne Stokes",
+        "type": "track",
+        "url": "https://jacquelinehyde.bandcamp.com/track/cheyne-stokes"
+      },
+      {
+        "title": "FU//ILY",
+        "type": "track",
+        "url": "https://jacquelinehyde.bandcamp.com/track/fu-ily"
+      },
+      {
+        "title": "Black Hole",
+        "type": "track",
+        "url": "https://jacquelinehyde.bandcamp.com/track/black-hole-2"
+      },
+      {
+        "title": "Beware of the Dogs",
+        "type": "album",
+        "url": "https://jacquelinehyde.bandcamp.com/album/beware-of-the-dogs"
       }
     ]
   }
