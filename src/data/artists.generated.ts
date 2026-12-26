@@ -4523,6 +4523,11 @@ export const artists: Artist[] = [
     ],
     "releases": [
       {
+        "title": "Humbug: Live at the White Eagle",
+        "type": "album",
+        "url": "https://bugcomplex.bandcamp.com/album/humbug-live-at-the-white-eagle"
+      },
+      {
         "title": "Your First Ocean",
         "type": "track",
         "url": "https://bugcomplex.bandcamp.com/track/your-first-ocean"
