@@ -2136,7 +2136,7 @@ export const artists: Artist[] = [
     "name": "Shaylee",
     "location": "Portland, Oregon",
     "bandcampUrl": "https://shayleeband.bandcamp.com/",
-    "image": "https://f4.bcbits.com/img/a2326805500_10.jpg",
+    "image": "https://f4.bcbits.com/img/a1703974311_10.jpg",
     "bio": "continued at ellemadisonarcher.bandcamp.com",
     "submittedGenre": "Post-Rock",
     "tags": [
@@ -2158,9 +2158,9 @@ export const artists: Artist[] = [
     ],
     "releases": [
       {
-        "title": "Inexorable Pull / Katie's Pedals",
+        "title": "A Song A Week",
         "type": "album",
-        "url": "https://shayleeband.bandcamp.com/album/inexorable-pull-katies-pedals/"
+        "url": "https://shayleeband.bandcamp.com/album/a-song-a-week/"
       }
     ]
   },
