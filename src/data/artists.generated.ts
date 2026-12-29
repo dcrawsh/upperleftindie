@@ -3475,6 +3475,11 @@ export const artists: Artist[] = [
     ],
     "releases": [
       {
+        "title": "Bloodhound",
+        "type": "track",
+        "url": "https://evangeloslascos.bandcamp.com/track/bloodhound"
+      },
+      {
         "title": "Provo",
         "type": "track",
         "url": "https://evangeloslascos.bandcamp.com/track/provo"
