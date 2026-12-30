@@ -4621,5 +4621,61 @@ export const artists: Artist[] = [
         "url": "https://jacquelinehyde.bandcamp.com/album/beware-of-the-dogs"
       }
     ]
+  },
+  {
+    "name": "Monopines",
+    "location": "Moscow, Idaho",
+    "bandcampUrl": "https://monopines.bandcamp.com/",
+    "image": "https://f4.bcbits.com/img/0041666354_10.jpg",
+    "bio": "Some music from Moscow, Idaho",
+    "submittedGenre": "Indie Rock",
+    "tags": [
+      "Indie Rock"
+    ],
+    "links": [
+      {
+        "label": "Bandcamp",
+        "url": "https://monopines.bandcamp.com/"
+      },
+      {
+        "label": "open.spotify.com",
+        "url": "https://open.spotify.com/album/6EtwcwMB8gUSklKb5t5SJh?si=pPIe91ZER1-KWcl-bAtXmQ&dl_branch=1"
+      },
+      {
+        "label": "music.apple.com",
+        "url": "https://music.apple.com/us/album/era-adieu/1575318108"
+      },
+      {
+        "label": "YouTube",
+        "url": "https://music.youtube.com/playlist?list=OLAK5uy_lPgbOolbqtcVYfyrYfIR9gjC4DnKis_rQ&feature=share"
+      }
+    ],
+    "releases": [
+      {
+        "title": "My Old Friends",
+        "type": "track",
+        "url": "https://monopines.bandcamp.com/track/my-old-friends"
+      },
+      {
+        "title": "Hindsight Horoscope",
+        "type": "track",
+        "url": "https://monopines.bandcamp.com/track/hindsight-horoscope"
+      },
+      {
+        "title": "Standard Candle",
+        "type": "album",
+        "url": "https://monopines.bandcamp.com/album/standard-candle"
+      },
+      {
+        "title": "Superwide EP",
+        "type": "album",
+        "url": "https://monopines.bandcamp.com/album/superwide-ep"
+      },
+      {
+        "title": "Era Adieu",
+        "type": "album",
+        "url": "https://monopines.bandcamp.com/album/era-adieu"
+      }
+    ]
   }
 ];
