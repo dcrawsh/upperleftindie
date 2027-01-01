@@ -4536,16 +4536,6 @@ export const artists: Artist[] = [
         "title": "Your First Ocean",
         "type": "track",
         "url": "https://bugcomplex.bandcamp.com/track/your-first-ocean"
-      },
-      {
-        "title": "Set the Ladybugs Free",
-        "type": "track",
-        "url": "https://bugcomplex.bandcamp.com/track/set-the-ladybugs-free"
-      },
-      {
-        "title": "Belt Song",
-        "type": "track",
-        "url": "https://bugcomplex.bandcamp.com/track/belt-song"
       }
     ]
   },
@@ -4675,6 +4665,34 @@ export const artists: Artist[] = [
         "title": "Era Adieu",
         "type": "album",
         "url": "https://monopines.bandcamp.com/album/era-adieu"
+      }
+    ]
+  },
+  {
+    "name": "rachel meyer block",
+    "location": "Tacoma, Washington",
+    "bandcampUrl": "https://rachelblock.bandcamp.com/",
+    "image": "https://f4.bcbits.com/img/a1258029231_10.jpg",
+    "bio": "i make music for indoor cats.",
+    "submittedGenre": "Indie Folk",
+    "tags": [
+      "Indie Folk"
+    ],
+    "links": [
+      {
+        "label": "Bandcamp",
+        "url": "https://rachelblock.bandcamp.com/"
+      },
+      {
+        "label": "Instagram",
+        "url": "http://instagram.com/rachelmeyerblock"
+      }
+    ],
+    "releases": [
+      {
+        "title": "washington",
+        "type": "track",
+        "url": "https://rachelblock.bandcamp.com/track/washington/"
       }
     ]
   }
